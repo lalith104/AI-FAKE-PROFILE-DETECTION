@@ -1,0 +1,29 @@
+
+# Data Science
+numpy
+pandas
+scipy
+
+# Data Visualization
+matplotlib
+seaborn
+
+# Machine Learning
+scikit-learn
+joblib
+shap
+
+# Backend and API
+fastapi
+uvicorn
+python-dotenv
+
+# Generative AI
+google-genai
+
+# Email OTP
+aiosmtplib
+
+# Testing
+pytest
+httpx

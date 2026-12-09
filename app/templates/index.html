@@ -1,0 +1,740 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ProfileGuard AI | Fake Profile Detection</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- AUTHENTICATION SECTION -->
+
+    <section class="auth-container" id="authContainer">
+
+        <div class="auth-card">
+
+            <div class="auth-brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <h2>ProfileGuard AI</h2>
+                <p>AI-POWERED SECURITY PLATFORM</p>
+            </div>
+
+            <!-- LOGIN SCREEN -->
+
+            <form id="loginForm" class="auth-form">
+
+                <h2>Welcome Back</h2>
+                <p>Log in to access your dashboard.</p>
+
+                <div class="auth-message" id="loginMessage" aria-live="polite"></div>
+
+                <div class="form-group">
+                    <label for="loginIdentifier">Email Address</label>
+                    <input type="email" id="loginIdentifier" name="identifier"
+                        placeholder="Enter your email address" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="password"
+                        placeholder="Enter your password" minlength="8" required>
+                </div>
+
+                <button type="submit" class="auth-button" id="loginButton">
+                    Login
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <p class="auth-switch">
+                    Don't have an account?
+                    <a href="#" id="showRegister">Create Account</a>
+                </p>
+
+            </form>
+
+            <!-- REGISTRATION SCREEN -->
+
+            <form id="registerForm" class="auth-form" hidden>
+
+                <h2>Create Account</h2>
+                <p>Register to start using ProfileGuard AI.</p>
+
+                <div class="auth-message" id="registerMessage" aria-live="polite"></div>
+
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" name="full_name"
+                        placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerEmail">Email Address</label>
+                    <input type="email" id="registerEmail" name="email"
+                        placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" name="password"
+                        placeholder="Minimum 8 characters" minlength="8" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword"
+                        placeholder="Re-enter your password" minlength="8" required>
+                </div>
+
+                <button type="submit" class="auth-button" id="registerButton">
+                    Create Account
+                    <i class="fa-solid fa-user-plus"></i>
+                </button>
+
+                <p class="auth-switch">
+                    Already have an account?
+                    <a href="#" id="showLogin">Login</a>
+                </p>
+
+            </form>
+
+            <!-- OTP VERIFICATION SCREEN -->
+
+            <form id="otpForm" class="auth-form" hidden>
+
+                <div class="otp-icon">
+                    <i class="fa-solid fa-envelope-circle-check"></i>
+                </div>
+
+                <h2>Verify Your Email</h2>
+
+                <p>
+                    Enter the 6-digit OTP sent to your registered email address.
+                </p>
+
+                <div class="auth-message" id="otpMessage" aria-live="polite"></div>
+
+                <input type="hidden" id="otpUserId" name="user_id">
+
+                <div class="form-group">
+                    <label for="otpInput">Verification OTP</label>
+                    <input type="text" id="otpInput" name="otp"
+                        placeholder="Enter 6-digit OTP" maxlength="6"
+                        inputmode="numeric" pattern="[0-9]{6}" required>
+                </div>
+
+                <button type="submit" class="auth-button" id="verifyButton">
+                    Verify Account
+                    <i class="fa-solid fa-check"></i>
+                </button>
+
+                <p class="auth-switch">
+                    Already verified?
+                    <a href="#" id="backToLogin">Go to Login</a>
+                </p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- MAIN DASHBOARD -->
+
+    <div class="app-layout" id="appLayout" style="display: none;">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <div class="brand-text">
+                    <h2>ProfileGuard</h2>
+                    <span>AI SECURITY PLATFORM</span>
+                </div>
+
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="#dashboard" class="nav-item active">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#analysis" class="nav-item">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span>Profile Analysis</span>
+                </a>
+
+                <a href="#history" class="nav-item">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>Prediction History</span>
+                </a>
+
+                <a href="#about" class="nav-item">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>About Project</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-status">
+                    <span class="status-dot"></span>
+                    <span>AI Engine Ready</span>
+                </div>
+
+                <div class="sidebar-footer">
+
+                    <div class="footer-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+
+                    <div>
+                        <strong>Machine Learning</strong>
+                        <span>Random Forest Model</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content" id="dashboard">
+
+            <!-- TOP NAVIGATION -->
+
+            <header class="topbar">
+
+                <div class="breadcrumb">
+                    <span>Workspace</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                    <strong>Dashboard</strong>
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="system-status">
+                        <span class="status-dot"></span>
+                        System Online
+                    </div>
+
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <button type="button" id="logoutButton" class="logout-button">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Logout
+                    </button>
+
+                </div>
+
+            </header>
+
+            <!-- DASHBOARD CONTENT -->
+
+            <div class="dashboard-content">
+
+                <!-- WELCOME SECTION -->
+
+                <section class="hero-section">
+
+                    <div class="hero-text">
+
+                        <div class="eyebrow">
+                            <i class="fa-solid fa-sparkles"></i>
+                            AI-POWERED SECURITY
+                        </div>
+
+                        <h1>
+                            Social Profile
+                            <span>Intelligence</span>
+                        </h1>
+
+                        <p>
+                            Analyze Instagram profile characteristics using
+                            machine learning to identify potentially fake accounts.
+                        </p>
+
+                        <a href="#analysis" class="hero-button">
+                            Start Analysis
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                    <div class="hero-visual">
+
+                        <div class="visual-glow"></div>
+
+                        <div class="shield-circle">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+
+                        <div class="floating-tag tag-top">
+                            <i class="fa-solid fa-lock"></i>
+                            Secure Analysis
+                        </div>
+
+                        <div class="floating-tag tag-bottom">
+                            <i class="fa-solid fa-brain"></i>
+                            AI Detection
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- OVERVIEW CARDS -->
+
+                <section class="overview-grid">
+
+                    <div class="overview-card">
+
+                        <div class="overview-icon blue">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+
+                        <div>
+                            <span>Detection Engine</span>
+                            <h3>Random Forest</h3>
+                            <small>Machine Learning Model</small>
+                        </div>
+
+                    </div>
+
+                    <div class="overview-card">
+
+                        <div class="overview-icon purple">
+                            <i class="fa-solid fa-list-check"></i>
+                        </div>
+
+                        <div>
+                            <span>Input Features</span>
+                            <h3>11 Features</h3>
+                            <small>Profile characteristics</small>
+                        </div>
+
+                    </div>
+
+                    <div class="overview-card">
+
+                        <div class="overview-icon green">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+
+                        <div>
+                            <span>Model Accuracy</span>
+                            <h3>98.38%</h3>
+                            <small>Held-out test dataset</small>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- PROFILE ANALYSIS SECTION -->
+
+                <section class="analysis-section" id="analysis">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <div class="section-label">INTELLIGENCE CENTER</div>
+                            <h2>Profile Analysis</h2>
+
+                            <p>
+                                Enter the account characteristics to run
+                                an AI-based profile assessment.
+                            </p>
+                        </div>
+
+                        <div class="analysis-badge">
+                            <span class="status-dot"></span>
+                            Ready to Analyze
+                        </div>
+
+                    </div>
+
+                    <div class="analysis-layout">
+
+                        <!-- INPUT FORM -->
+
+                        <div class="analysis-card">
+
+                            <div class="card-heading">
+
+                                <div class="heading-icon">
+                                    <i class="fa-solid fa-user-pen"></i>
+                                </div>
+
+                                <div>
+                                    <h3>Instagram Profile Details</h3>
+                                    <p>Enter all required profile information</p>
+                                </div>
+
+                            </div>
+
+                            <form id="profileForm">
+
+                                <div class="form-section-title">
+                                    <i class="fa-solid fa-user"></i>
+                                    Basic Profile Information
+                                </div>
+
+                                <div class="form-grid">
+
+                                    <div class="form-group">
+                                        <label for="profile_pic">Profile Picture</label>
+
+                                        <select id="profile_pic" required>
+                                            <option value="">Select option</option>
+                                            <option value="1">Available (1)</option>
+                                            <option value="0">Not Available (0)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="username_ratio">Username Digit Ratio</label>
+
+                                        <input type="number" id="username_ratio"
+                                            min="0" max="1" step="any"
+                                            placeholder="Example: 0.25" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="fullname_words">Full Name Words</label>
+
+                                        <input type="number" id="fullname_words"
+                                            min="0" step="1"
+                                            placeholder="Example: 2" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="fullname_ratio">Full Name Digit Ratio</label>
+
+                                        <input type="number" id="fullname_ratio"
+                                            min="0" max="1" step="any"
+                                            placeholder="Example: 0.0" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="name_username">Name Matches Username</label>
+
+                                        <select id="name_username" required>
+                                            <option value="">Select option</option>
+                                            <option value="1">Yes (1)</option>
+                                            <option value="0">No (0)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="description_length">Description Length</label>
+
+                                        <input type="number" id="description_length"
+                                            min="0" step="1"
+                                            placeholder="Example: 50" required>
+                                    </div>
+
+                                </div>
+
+                                <!-- ACCOUNT SETTINGS -->
+
+                                <div class="form-section-title">
+                                    <i class="fa-solid fa-sliders"></i>
+                                    Account Settings
+                                </div>
+
+                                <div class="form-grid">
+
+                                    <div class="form-group">
+                                        <label for="external_url">External URL</label>
+
+                                        <select id="external_url" required>
+                                            <option value="">Select option</option>
+                                            <option value="1">Available (1)</option>
+                                            <option value="0">Not Available (0)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="private">Private Account</label>
+
+                                        <select id="private" required>
+                                            <option value="">Select option</option>
+                                            <option value="1">Private (1)</option>
+                                            <option value="0">Public (0)</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+
+                                <!-- ACCOUNT ACTIVITY -->
+
+                                <div class="form-section-title">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                    Account Activity
+                                </div>
+
+                                <div class="form-grid">
+
+                                    <div class="form-group">
+                                        <label for="posts">Number of Posts</label>
+
+                                        <input type="number" id="posts"
+                                            min="0" step="1"
+                                            placeholder="Example: 20" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="followers">Number of Followers</label>
+
+                                        <input type="number" id="followers"
+                                            min="0" step="1"
+                                            placeholder="Example: 500" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="following">Number of Following</label>
+
+                                        <input type="number" id="following"
+                                            min="0" step="1"
+                                            placeholder="Example: 300" required>
+                                    </div>
+
+                                </div>
+
+                                <div class="form-note">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    All 11 profile features are required for analysis.
+                                </div>
+
+                                <div class="form-actions">
+
+                                    <button type="reset" class="reset-button">
+                                        <i class="fa-solid fa-rotate-left"></i>
+                                        Clear Form
+                                    </button>
+
+                                    <button type="submit" class="analyze-button">
+                                        <i class="fa-solid fa-shield-halved"></i>
+                                        Analyze Profile
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                        <!-- RESULT PANEL -->
+
+                        <aside class="result-panel">
+
+                            <div class="result-panel-heading">
+
+                                <div class="heading-icon">
+                                    <i class="fa-solid fa-chart-pie"></i>
+                                </div>
+
+                                <div>
+                                    <h3>Analysis Results</h3>
+                                    <p>AI prediction summary</p>
+                                </div>
+
+                            </div>
+
+                            <div class="result-placeholder" id="resultPlaceholder">
+
+                                <div class="placeholder-icon">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+
+                                <h4>Awaiting Analysis</h4>
+
+                                <p>
+                                    Submit profile details to view
+                                    the machine learning prediction.
+                                </p>
+
+                            </div>
+
+                            <div id="result" aria-live="polite"></div>
+
+                            <!-- GEMINI AI ANALYSIS -->
+
+                            <div class="gemini-analysis" id="geminiAnalysisContainer" hidden>
+
+                                <div class="gemini-heading">
+                                    <div class="gemini-icon">
+                                        <i class="fa-solid fa-brain"></i>
+                                    </div>
+
+                                    <div>
+                                        <h3>Gemini AI Analysis</h3>
+                                        <p>AI-generated explanation and safety recommendations</p>
+                                    </div>
+                                </div>
+
+                                <div class="gemini-report" id="geminiAnalysis"></div>
+
+                                <div class="gemini-footer">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    <span>Generated by Gemini AI using the machine learning results.</span>
+                                </div>
+
+                            </div>
+
+                            <div class="result-information">
+
+                                <div class="info-row">
+                                    <span>Analysis Engine</span>
+                                    <strong>Random Forest</strong>
+                                </div>
+
+                                <div class="info-row">
+                                    <span>Classification</span>
+                                    <strong>Real / Fake</strong>
+                                </div>
+
+                                <div class="info-row">
+                                    <span>Input Features</span>
+                                    <strong>11</strong>
+                                </div>
+
+                            </div>
+
+                            <div class="disclaimer">
+                                <i class="fa-solid fa-circle-info"></i>
+
+                                <p>
+                                    Predictions are model-based estimates
+                                    and should not be treated as verified
+                                    account authenticity.
+                                </p>
+                            </div>
+
+                        </aside>
+
+                    </div>
+
+                </section>
+
+                <!-- PREDICTION HISTORY -->
+
+                <section class="history-section" id="history">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <div class="section-label">PREVIOUS ANALYSES</div>
+                            <h2>Prediction History</h2>
+                            <p>View your previously analyzed Instagram profiles.</p>
+                        </div>
+
+                        <button type="button" class="analyze-button"
+                            id="refreshHistoryButton">
+                            <i class="fa-solid fa-rotate"></i>
+                            Refresh History
+                        </button>
+
+                    </div>
+
+                    <div id="historyMessage" aria-live="polite">
+                        Loading prediction history...
+                    </div>
+
+                    <div id="historyList"></div>
+
+                </section>
+
+                <!-- ABOUT PROJECT -->
+
+                <section class="about-section" id="about">
+
+                    <div class="about-content">
+
+                        <div class="about-icon">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+
+                        <div>
+                            <h2>About ProfileGuard AI</h2>
+
+                            <p>
+                                ProfileGuard AI is a machine learning project
+                                that analyzes Instagram profile characteristics
+                                to classify accounts as potentially real or fake.
+                                It uses a trained Random Forest model with
+                                preprocessing and prediction through a FastAPI backend.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="technology-list">
+                        <span>Python</span>
+                        <span>Scikit-learn</span>
+                        <span>Random Forest</span>
+                        <span>FastAPI</span>
+                        <span>JavaScript</span>
+                        <span>HTML & CSS</span>
+                    </div>
+
+                </section>
+
+                <!-- FOOTER -->
+
+                <footer class="main-footer">
+
+                    <p>
+                        © 2026 ProfileGuard AI
+                        <span>•</span>
+                        AI-Powered Fake Profile Detection System
+                    </p>
+
+                    <span>Built with Machine Learning</span>
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="/static/script.js?v=6"></script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+
+# Virtual environments
+venv/
+.venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+
+# Test and cache files
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
+# Raw datasets
+data/raw/
+
+# Temporary files
+.DS_Store
+Thumbs.db
+# Temporary local scripts
+test_email.py
+delete_pending_user.py
+# Local databases and user data
+database/*.db
+database/*.sqlite
+database/*.sqlite3
